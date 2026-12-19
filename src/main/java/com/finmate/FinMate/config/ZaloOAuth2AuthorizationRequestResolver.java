@@ -51,17 +51,25 @@ public class ZaloOAuth2AuthorizationRequestResolver implements OAuth2Authorizati
         String codeVerifier = generateCodeVerifier();
         String codeChallenge = generateCodeChallenge(codeVerifier);
 
+        // Đảm bảo redirect_uri luôn dùng https (Render chạy sau proxy)
+        String redirectUri = req.getRedirectUri();
+        if (redirectUri != null && redirectUri.startsWith("http://")) {
+            redirectUri = "https://" + redirectUri.substring(7);
+        }
+
+        System.out.println("🔗 Zalo redirect_uri: " + redirectUri);
+
         String authorizationRequestUri = UriComponentsBuilder
                 .fromUriString(req.getAuthorizationUri())
                 .queryParam("app_id", req.getClientId())
-                .queryParam(OAuth2ParameterNames.REDIRECT_URI, req.getRedirectUri())
+                .queryParam(OAuth2ParameterNames.REDIRECT_URI, redirectUri)
                 .queryParam(PkceParameterNames.CODE_CHALLENGE, codeChallenge)
                 .queryParam(OAuth2ParameterNames.STATE, req.getState())
                 .encode(StandardCharsets.UTF_8)
                 .build()
                 .toUriString();
 
-        System.out.println("✅ Zalo OAuth v4 authorization URI built with app_id & PKCE code_challenge");
+        System.out.println("✅ Zalo auth URI: " + authorizationRequestUri);
 
         return OAuth2AuthorizationRequest.from(req)
                 .additionalParameters(params -> {
