@@ -31,7 +31,7 @@ public class SecurityConfig {
     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
         http
             .authorizeHttpRequests(auth -> auth
-                .requestMatchers("/login", "/force-logout", "/css/**", "/js/**", "/images/**", "/error", "/favicon.ico", "/zalo-verifier*").permitAll()
+                .requestMatchers("/", "/login", "/force-logout", "/css/**", "/js/**", "/images/**", "/error", "/favicon.ico", "/zalo-verifier*").permitAll()
                 .anyRequest().authenticated()
             )
             .oauth2Login(oauth2 -> oauth2

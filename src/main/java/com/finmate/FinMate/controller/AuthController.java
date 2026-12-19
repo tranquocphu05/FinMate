@@ -13,6 +13,26 @@ import org.springframework.web.bind.annotation.RequestParam;
 @Controller
 public class AuthController {
 
+    @GetMapping("/")
+    @org.springframework.web.bind.annotation.ResponseBody
+    public org.springframework.http.ResponseEntity<String> home() {
+        // Trang chủ tối giản để Zalo xác thực domain
+        String html = """
+                <!DOCTYPE html>
+                <html>
+                <head>
+                <meta charset="UTF-8">
+                <meta name="zalo-platform-site-verification" content="EkIR2zdWBnqptViXjCyg3LNEc1Uvk4D1DJWs" />
+                <title>FinMate</title>
+                </head>
+                <body>FinMate</body>
+                </html>
+                """;
+        return org.springframework.http.ResponseEntity.ok()
+                .contentType(org.springframework.http.MediaType.TEXT_HTML)
+                .body(html);
+    }
+
     @GetMapping("/login")
     public String login(@RequestParam(value = "error", required = false) String error,
                         @RequestParam(value = "expired", required = false) String expired,
