@@ -31,9 +31,7 @@ public class AuthController {
         return org.springframework.http.ResponseEntity.ok()
                 .contentType(org.springframework.http.MediaType.TEXT_HTML)
                 .body(html);
-    }
-
-    @GetMapping("/login")
+    }    @GetMapping("/login")
     public String login(@RequestParam(value = "error", required = false) String error,
                         @RequestParam(value = "expired", required = false) String expired,
                         @RequestParam(value = "logout", required = false) String logout,
