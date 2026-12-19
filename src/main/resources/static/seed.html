@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Seed Data - FinMate</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-50 flex items-center justify-center min-h-screen">
+    <div class="bg-white p-8 rounded-lg shadow-lg max-w-md w-full">
+        <h1 class="text-2xl font-bold mb-4 text-gray-800">🌱 Khởi tạo dữ liệu</h1>
+        <p class="text-gray-600 mb-6">Click nút bên dưới để tự động tạo dữ liệu mẫu cho dashboard của bạn.</p>
+        
+        <button onclick="seedData()" 
+                class="w-full bg-indigo-600 text-white px-6 py-3 rounded-lg font-semibold hover:bg-indigo-700 transition">
+            Tạo dữ liệu mẫu
+        </button>
+        
+        <div id="result" class="mt-4 p-4 rounded-lg hidden"></div>
+    </div>
+
+    <script>
+        async function seedData() {
+            const btn = event.target;
+            const resultDiv = document.getElementById('result');
+            
+            btn.disabled = true;
+            btn.textContent = 'Đang xử lý...';
+            resultDiv.classList.add('hidden');
+
+            try {
+                const res = await fetch('/api/seed-data');
+                const data = await res.json();
+                
+                resultDiv.classList.remove('hidden');
+                
+                if (data.status === 'success') {
+                    resultDiv.className = 'mt-4 p-4 rounded-lg bg-green-50 border border-green-200';
+                    resultDiv.innerHTML = `
+                        <h3 class="font-bold text-green-800 mb-2">✅ Thành công!</h3>
+                        <ul class="text-sm text-green-700 space-y-1">
+                            <li>👤 User: ${data.user}</li>
+                            <li>💰 Tổng số dư: ${data.total_balance.toLocaleString('vi-VN')} ₫</li>
+                            <li>🏦 Số tài khoản: ${data.total_accounts}</li>
+                            <li>📊 Số giao dịch: ${data.total_transactions}</li>
+                        </ul>
+                        <p class="mt-3 text-sm font-semibold">
+                            <a href="/dashboard" class="text-indigo-600 hover:underline">
+                                → Quay về Dashboard
+                            </a>
+                        </p>
+                    `;
+                } else {
+                    resultDiv.className = 'mt-4 p-4 rounded-lg bg-red-50 border border-red-200';
+                    resultDiv.innerHTML = `
+                        <h3 class="font-bold text-red-800 mb-2">❌ Lỗi</h3>
+                        <p class="text-sm text-red-700">${data.error || 'Unknown error'}</p>
+                    `;
+                }
+            } catch (err) {
+                resultDiv.classList.remove('hidden');
+                resultDiv.className = 'mt-4 p-4 rounded-lg bg-red-50 border border-red-200';
+                resultDiv.innerHTML = `
+                    <h3 class="font-bold text-red-800 mb-2">❌ Lỗi</h3>
+                    <p class="text-sm text-red-700">${err.message}</p>
+                `;
+            } finally {
+                btn.disabled = false;
+                btn.textContent = 'Tạo dữ liệu mẫu';
+            }
+        }
+    </script>
+</body>
+</html>

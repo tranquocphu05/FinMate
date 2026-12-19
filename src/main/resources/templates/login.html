@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Đăng nhập – FinMate</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'sans-serif'] },
+          colors: {
+            bg:        '#050315',
+            surface:   '#fbfbfe',
+            primary:   '#2f27ce',
+            secondary: '#dedcff',
+            accent:    '#433bff',
+          },
+          animation: {
+            'fade-up':   'fadeUp 0.6s ease-out both',
+            'fade-left': 'fadeLeft 0.7s ease-out both',
+          },
+          keyframes: {
+            fadeUp:   { from: { opacity: 0, transform: 'translateY(24px)' }, to: { opacity: 1, transform: 'none' } },
+            fadeLeft: { from: { opacity: 0, transform: 'translateX(-24px)' }, to: { opacity: 1, transform: 'none' } },
+          },
+        },
+      },
+    }
+  </script>
+  <style>
+    body { font-family: 'Inter', sans-serif; }
+    .glass {
+      background: rgba(251,251,254,0.05);
+      border: 1px solid rgba(251,251,254,0.1);
+      backdrop-filter: blur(20px);
+    }
+    .zalo-btn {
+      background: linear-gradient(135deg, #0068FF, #0052CC);
+      box-shadow: 0 4px 24px rgba(0,104,255,0.35);
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+    .zalo-btn:hover {
+      transform: translateY(-2px) scale(1.02);
+      box-shadow: 0 8px 32px rgba(0,104,255,0.5);
+    }
+    .zalo-btn:active { transform: scale(0.98); }
+    .left-panel {
+      background: linear-gradient(135deg, #2f27ce 0%, #433bff 55%, #050315 100%);
+    }
+    .feature-icon {
+      background: rgba(255,255,255,0.12);
+      border: 1px solid rgba(255,255,255,0.08);
+    }
+    .info-box {
+      background: rgba(67,59,255,0.12);
+      border: 1px solid rgba(67,59,255,0.25);
+    }
+    .divider { background: rgba(251,251,254,0.1); }
+  </style>
+</head>
+<body class="min-h-screen flex bg-bg">
+
+  <!-- ===== Left Panel ===== -->
+  <div class="hidden lg:flex flex-col justify-between w-1/2 p-12 left-panel animate-fade-left">
+
+    <!-- Logo -->
+    <div class="flex items-center gap-3">
+      <div class="w-10 h-10 rounded-xl flex items-center justify-center font-bold text-lg text-surface"
+           style="background:rgba(255,255,255,0.15)">F</div>
+      <span class="text-xl font-semibold text-surface">FinMate</span>
+    </div>
+
+    <!-- Hero text -->
+    <div class="space-y-8">
+      <div>
+        <h1 class="text-4xl font-bold text-surface leading-tight mb-3">
+          Quản lý tài chính<br/>
+          <span class="text-secondary">thông minh hơn</span>
+        </h1>
+        <p class="text-base" style="color:rgba(222,220,255,0.75)">
+          Theo dõi, phân tích và tối ưu hóa tài chính cá nhân một cách dễ dàng.
+        </p>
+      </div>
+
+      <!-- Features -->
+      <div class="space-y-4">
+        <div class="flex items-center gap-3">
+          <div class="feature-icon w-10 h-10 rounded-lg flex items-center justify-center flex-shrink-0">
+            <svg class="w-5 h-5 text-secondary" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"
+                 style="color:#dedcff"><path stroke-linecap="round" stroke-linejoin="round"
+                 d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z"/></svg>
+          </div>
+          <span style="color:rgba(222,220,255,0.88)">Quản lý thu chi thông minh</span>
+        </div>
+        <div class="flex items-center gap-3">
+          <div class="feature-icon w-10 h-10 rounded-lg flex items-center justify-center flex-shrink-0">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"
+                 style="color:#dedcff"><path stroke-linecap="round" stroke-linejoin="round"
+                 d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"/></svg>
+          </div>
+          <span style="color:rgba(222,220,255,0.88)">Phân tích tài chính cá nhân</span>
+        </div>
+        <div class="flex items-center gap-3">
+          <div class="feature-icon w-10 h-10 rounded-lg flex items-center justify-center flex-shrink-0">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"
+                 style="color:#dedcff"><path stroke-linecap="round" stroke-linejoin="round"
+                 d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02
+                    12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622
+                    0-1.042-.133-2.052-.382-3.016z"/></svg>
+          </div>
+          <span style="color:rgba(222,220,255,0.88)">Bảo mật dữ liệu tuyệt đối</span>
+        </div>
+      </div>
+    </div>
+
+    <p class="text-sm" style="color:rgba(222,220,255,0.4)">© 2026 FinMate. All rights reserved.</p>
+  </div>
+
+  <!-- ===== Right Panel ===== -->
+  <div class="flex-1 flex items-center justify-center p-6 bg-bg">
+    <div class="w-full max-w-sm animate-fade-up">
+
+      <!-- Mobile logo -->
+      <div class="lg:hidden flex items-center justify-center gap-2 mb-10">
+        <div class="w-9 h-9 rounded-xl flex items-center justify-center font-bold text-surface"
+             style="background:#433bff">F</div>
+        <span class="text-xl font-semibold text-surface">FinMate</span>
+      </div>
+
+      <!-- Card -->
+      <div class="glass rounded-2xl p-8">
+
+        <!-- Header -->
+        <div class="text-center mb-8">
+          <div class="w-14 h-14 rounded-2xl mx-auto mb-4 flex items-center justify-center"
+               style="background:linear-gradient(135deg,#2f27ce,#433bff)">
+            <svg class="w-7 h-7 text-white" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round"
+                    d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
+            </svg>
+          </div>
+          <h2 class="text-2xl font-bold text-surface mb-1">Chào mừng! 👋</h2>
+          <p class="text-sm" style="color:rgba(251,251,254,0.45)">Đăng nhập để quản lý tài chính của bạn</p>
+        </div>
+
+        <!-- Error message -->
+        <div th:if="${param.error}"
+             class="mb-5 p-3 rounded-xl text-sm text-center"
+             style="background:rgba(239,68,68,0.12);border:1px solid rgba(239,68,68,0.25);color:#fca5a5">
+          Đăng nhập thất bại. Vui lòng thử lại.
+        </div>
+
+        <!-- Divider -->
+        <div class="flex items-center gap-3 mb-5">
+          <div class="flex-1 h-px divider"></div>
+          <span class="text-xs" style="color:rgba(251,251,254,0.35)">Đăng nhập với</span>
+          <div class="flex-1 h-px divider"></div>
+        </div>
+
+        <!-- Zalo Button -->
+        <a href="/oauth2/authorization/zalo"
+           class="zalo-btn w-full flex items-center justify-center gap-3 py-3.5 px-6 rounded-xl font-semibold text-white no-underline">
+          <!-- Zalo SVG icon -->
+          <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-6 h-6 flex-shrink-0">
+            <rect width="48" height="48" rx="10" fill="white"/>
+            <text x="50%" y="55%" dominant-baseline="middle" text-anchor="middle"
+                  font-family="Arial,sans-serif" font-weight="800" font-size="18" fill="#0068FF">Z</text>
+          </svg>
+          <span>Đăng nhập bằng Zalo</span>
+        </a>
+
+        <!-- Info box -->
+        <div class="info-box mt-5 p-4 rounded-xl flex items-start gap-3">
+          <svg class="w-4 h-4 mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2"
+               viewBox="0 0 24 24" style="color:#433bff">
+            <path stroke-linecap="round" stroke-linejoin="round"
+                  d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618
+                     3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03
+                     9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
+          </svg>
+          <p class="text-xs leading-relaxed" style="color:rgba(251,251,254,0.55)">
+            Thông tin được bảo mật tuyệt đối. FinMate không lưu trữ mật khẩu Zalo của bạn.
+          </p>
+        </div>
+      </div>
+
+      <!-- Footer -->
+      <p class="text-center text-xs mt-5" style="color:rgba(251,251,254,0.28)">
+        Bằng cách đăng nhập, bạn đồng ý với
+        <a href="#" class="underline hover:opacity-70" style="color:rgba(251,251,254,0.45)">Điều khoản sử dụng</a>
+        của FinMate
+      </p>
+    </div>
+  </div>
+
+</body>
+</html>
