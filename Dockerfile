@@ -1,4 +1,4 @@
-# Build stage
+# Build stage - v2
 FROM eclipse-temurin:23-jdk AS build
 
 WORKDIR /app
