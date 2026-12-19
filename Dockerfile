@@ -1,25 +1,23 @@
-
 # Build stage
-FROM eclipse-temurin:21-jdk AS build
+FROM eclipse-temurin:23-jdk AS build
 
 WORKDIR /app
 
-COPY . .
+# Install Maven
+RUN apt-get update && apt-get install -y maven && rm -rf /var/lib/apt/lists/*
 
-RUN chmod +x mvnw
-RUN ./mvnw -DskipTests clean package
+COPY pom.xml ./
+RUN mvn dependency:go-offline -B
+
+COPY src ./src
+RUN mvn -DskipTests clean package -B
 
 # Runtime stage
-FROM eclipse-temurin:21-jre
+FROM eclipse-temurin:23-jre
 
 WORKDIR /app
 
-COPY --from=build /app/target /app/target
-
-RUN set -eux; \
-    JAR="$(find /app/target -maxdepth 1 -type f -name '*.jar' ! -name '*.original' | head -n 1)"; \
-    test -n "$JAR"; \
-    cp "$JAR" /app/app.jar
+COPY --from=build /app/target/*.jar app.jar
 
 EXPOSE 8081
 
