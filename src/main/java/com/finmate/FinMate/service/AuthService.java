@@ -46,7 +46,7 @@ public class AuthService {
         }
 
         String token = UUID.randomUUID().toString();
-        AppUser user = new AppUser(email, passwordEncoder.encode(password), name);
+        AppUser user = new AppUser(email, passwordEncoder.encode(password), name, AppUser.AuthProvider.LOCAL);
         user.setVerificationToken(token);
         user.setVerificationTokenExpiry(LocalDateTime.now().plusHours(24));
         userRepository.save(user);

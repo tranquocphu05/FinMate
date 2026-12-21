@@ -62,11 +62,11 @@ public class AppUser {
     }
 
     // Constructor cho email/password login
-    public AppUser(String email, String password, String name) {
+    public AppUser(String email, String password, String name, AuthProvider provider) {
         this.email = email;
         this.password = password;
         this.name = name;
-        this.provider = AuthProvider.LOCAL;
+        this.provider = provider;
         this.emailVerified = false;
         this.createdAt = LocalDateTime.now();
     }
